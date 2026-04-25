@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Food Waste Management</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/index.html">
+                <i class="fas fa-leaf"></i> Food Waste Management
+            </a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-form">
+            <ul class="nav nav-pills mb-4" id="authTabs">
+                <li class="nav-item flex-fill">
+                    <button class="nav-link active w-100" data-bs-toggle="pill" data-bs-target="#loginTab">Login</button>
+                </li>
+                <li class="nav-item flex-fill">
+                    <button class="nav-link w-100" data-bs-toggle="pill" data-bs-target="#registerTab">Register</button>
+                </li>
+            </ul>
+
+            <!-- Login Form -->
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="loginTab">
+                    <h2>Login</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Login</button>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div class="tab-pane fade" id="registerTab">
+                    <h2>Create Account</h2>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="registerName" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="registerEmail" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="registerPassword" name="password" required placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="registerPhone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Type</label>
+                            <select id="registerRole" name="role" required>
+                                <option value="">Select your role</option>
+                                <option value="donor">Donor (Restaurant/Household)</option>
+                                <option value="receiver">Receiver (NGO/Shelter)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="organizationField" style="display:none;">
+                            <label>Organization Name</label>
+                            <input type="text" id="registerOrganization" name="organization" placeholder="Enter your organization name">
+                        </div>
+                        <div class="form-group">
+                            <label>Location/City</label>
+                            <input type="text" id="registerLocation" name="location" required placeholder="Enter your location">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="auth-toggle">
+                <p>By registering, you agree to our Terms of Service and Privacy Policy</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 9999;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Check if user is already logged in
+        if (isLoggedIn()) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

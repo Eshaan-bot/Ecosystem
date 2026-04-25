@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Waste Management System - Home</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf"></i> Food Waste Management
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/browse-donations.html">Browse Donations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/auth.html" id="authLink">Login / Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/dashboard.html" id="dashboardLink" style="display:none;">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Reduce Food Waste, Feed the Community</h1>
+                    <p class="lead mb-4">Connect surplus food with those in need through our innovative digital platform. Real-time food donation, tracking, and redistribution for a sustainable future.</p>
+                    <div class="d-flex gap-3">
+                        <a href="pages/auth.html?type=register&role=donor" class="btn btn-primary btn-lg">Become a Donor</a>
+                        <a href="pages/auth.html?type=register&role=receiver" class="btn btn-outline-primary btn-lg">Join as NGO</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <i class="fas fa-hands-helping fa-10x text-primary opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h5>Register</h5>
+                        <p>Sign up as a donor, receiver, or admin with your organization details.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h5>Post/Browse Food</h5>
+                        <p>Donors list surplus food. Receivers browse available donations nearby.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h5>Real-time Notifications</h5>
+                        <p>Get instant alerts about new donations and request updates.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h5>Request & Approve</h5>
+                        <p>Receivers submit requests, donors confirm, and food gets collected.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h5>Location Tracking</h5>
+                        <p>Know exactly where to pick up food with integrated map services.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h5>Analytics & Reports</h5>
+                        <p>Track impact with comprehensive statistics on waste reduction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Impact</h2>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="impact-card">
+                        <h3 class="text-primary" id="impactDonations">0</h3>
+                        <p>Total Donations</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="impact-card">
+                        <h3 class="text-primary" id="impactRequests">0</h3>
+                        <p>Requests Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="impact-card">
+                        <h3 class="text-primary" id="impactFood">0</h3>
+                        <p>Kg Food Distributed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="impact-card">
+                        <h3 class="text-primary" id="impactUsers">0</h3>
+                        <p>Active Users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section py-5 text-white">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Make a Difference?</h2>
+            <p class="lead mb-4">Join our community today and help reduce food waste while supporting those in need.</p>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="pages/auth.html" class="btn btn-light btn-lg">Get Started</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Us</h5>
+                    <p>Food Waste Management System aims to reduce food wastage and feed the community through a digital platform.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50">Home</a></li>
+                        <li><a href="pages/browse-donations.html" class="text-white-50">Browse Donations</a></li>
+                        <li><a href="pages/auth.html" class="text-white-50">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact</h5>
+                    <p class="text-white-50">
+                        Email: info@foodwaste.com<br>
+                        Phone: +1 (555) 123-4567
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-white-50">
+            <div class="text-center text-white-50">
+                <p>&copy; 2024 Food Waste Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

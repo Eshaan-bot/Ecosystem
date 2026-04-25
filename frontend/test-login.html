@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h1>Test Login</h1>
+                <form id="testForm">
+                    <div class="form-group mb-3">
+                        <label>Email</label>
+                        <input type="text" id="email" class="form-control" value="donor1@example.com">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Password</label>
+                        <input type="text" id="password" class="form-control" value="password123">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="testLogin()">Test Login</button>
+                </form>
+                <div id="result" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <strong>✅ Login Successful!</strong><br>
+                            Token: ${data.token.substring(0, 50)}...<br>
+                            User ID: ${data.userId}<br>
+                            Role: ${data.role}
+                        </div>
+                    `;
+                    
+                    // Store in localStorage
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('userId', data.userId);
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '/pages/dashboard.html';
+                    }, 2000);
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger">❌ Login Failed: ${data.message}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="alert alert-danger">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
